@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>装修合同红旗扫描 — 签字前先查模糊条款 | 全屋定制/装修合同自查</title>
+<meta name="description" content="把全屋定制或装修合同文字粘进来，免费扫描另计、以实际发生为准、最终解释权、增项无上限、工期无赔付、质保不清、付款比例过高等模糊条款，逐条给追问句和建议改法。纯前端，数据不上传，不用账号。">
+<meta name="keywords" content="装修合同,全屋定制合同,合同审查,增项,另计,最终解释权,质保,验收标准,装修避坑">
+<meta property="og:title" content="装修合同红旗扫描 — 签字前先查模糊条款">
+<meta property="og:description" content="粘贴合同文字，标出未写明/待确认的模糊条款，逐条给追问句和建议改法。数据不上传，不用账号。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"装修合同里哪些词要特别留意？","acceptedAnswer":{"@type":"Answer","text":"另计、以实际发生为准、据实结算、最终解释权、同等档次可替换、口头承诺不作为依据等词出现时，说明金额、标准或责任可能未写明，建议签字前逐条书面确认。"}},
+{"@type":"Question","name":"这个工具会上传我的合同吗？","acceptedAnswer":{"@type":"Answer","text":"不会。扫描全部在你的浏览器本地完成，不用账号、不上传、不留存。"}},
+{"@type":"Question","name":"扫描结果能判定商家欺诈吗？","acceptedAnswer":{"@type":"Answer","text":"不能。本工具只提示未写明/待确认之处，不判定商家欺诈，不替代律师或专业合同审核。"}}
+]}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:920px;margin:0 auto;padding:20px;line-height:1.65;color:#222;background:#fffdf8}
+h1{font-size:27px;margin-bottom:4px}.sub{color:#666;margin-top:0}
+textarea{width:100%;height:260px;font-size:14px;padding:10px;box-sizing:border-box;border:1px solid #ddd;border-radius:8px;line-height:1.6}
+button{background:#b91c1c;color:#fff;border:0;padding:13px 28px;font-size:17px;border-radius:9px;cursor:pointer;margin:14px 8px 14px 0}
+button.ghost{background:#fff;color:#333;border:1px solid #ccc;padding:12px 18px;font-size:15px}
+#out{background:#fff;border:1px solid #e5e0d5;border-radius:10px;padding:18px 22px}
+.flag{border-left:4px solid #b91c1c;padding:8px 0 8px 14px;margin:14px 0}
+.flag.mid{border-left-color:#d97706}
+.flag h3{margin:0 0 4px;font-size:17px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;margin-left:6px;vertical-align:2px}
+.tag.mid{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.snip{background:#fff7ed;border:1px dashed #fdba74;border-radius:6px;padding:6px 10px;font-size:13px;color:#7c2d12;white-space:pre-wrap;word-break:break-all}
+.small{font-size:13px;color:#888} .score{font-size:20px;font-weight:700}
+details{margin:10px 0} summary{cursor:pointer;font-weight:600}
+footer{margin-top:36px;border-top:1px solid #eee;padding-top:14px;font-size:14px;color:#555}
+@media print{button,textarea,.noprint{display:none}#out{border:0}}
+</style></head><body>
+<h1>🚩 装修合同红旗扫描</h1>
+<p class="sub">签字前，把全屋定制 / 装修合同文字粘进来，看看哪些地方<b>没写明、待确认</b>。纯前端扫描，数据只在你的浏览器里算，不上传、不用账号。</p>
+
+<textarea id="inp" placeholder="把合同文字粘贴到这里（可从 Word / PDF / 微信里复制）。也可以先点「填入样例合同」看效果。"></textarea>
+<div class="noprint">
+<button onclick="run()">开始扫描</button>
+<button class="ghost" onclick="fillSample()">填入样例合同</button>
+<button class="ghost" onclick="clearAll()">清空</button>
+<button class="ghost" onclick="downloadReport()">下载报告</button>
+<button class="ghost" onclick="copyReport()">复制报告</button>
+<button class="ghost" onclick="window.print()">打印</button>
+</div>
+<div id="out">还没扫描。点「填入样例合同」→「开始扫描」，30 秒看懂它怎么查。换成你自己的合同时，记得把姓名、电话、地址、身份证号先删掉再粘——虽然不上传，养成习惯没坏处。</div>
+
+<h2>常见问题</h2>
+<details><summary>装修合同里哪些词要特别留意？</summary><p>「另计」「以实际发生为准」「据实结算」「最终解释权」「同等档次可替换」「口头承诺不作为依据」——这些词本身不等于有问题，但意味着金额、标准或责任可能没写死，签字前逐条问清并写进合同或附件。</p></details>
+<details><summary>增项怎么防？</summary><p>约定：增项必须先书面报价（项目+单价+总价）、经你签字确认后才能施工；未经确认的增项不计费。再给增项设一个上限比例，超了重新谈。</p></details>
+<details><summary>付款比例怎么安排更稳？</summary><p>把每笔款和可核验的节点挂钩（材料进场、安装完成、验收整改完成），验收前不要付到接近全款，留一笔尾款到验收整改后再付。具体比例双方协商，本工具只提示「签约就付一大半、尾款太小」这类待确认情形。</p></details>
+<details><summary>会上传我的合同吗？要注册吗？</summary><p>不会，也不用。扫描代码就在这个页面里，断网也能跑。</p></details>
+<details><summary>扫描结果能证明商家有问题吗？</summary><p>不能。它只标出未写明 / 待确认之处，帮你列追问清单。不判定商家欺诈，不替代律师或专业合同审核；金额大、争议大的合同请找专业人士。</p></details>
+
+<footer>
+<p>报价还没比完？先去 <a href="https://muyecrypto.github.io/quote-check/">全屋定制报价体检</a> 统一口径、挑缺项，再回来扫合同。</p>
+<p class="small">免责声明：本工具为免费自查工具，只做关键词与缺失项提示，不判定商家是否欺诈，不替代律师意见或合同审核。所有条款以双方书面确认的合同及附件为准。</p>
+</footer>
+
+<script>
+"use strict";
+/* ===== 纯逻辑层（node 测试直接 require 这一段） ===== */
+var SAMPLE = [
+"全屋定制产品销售及安装合同（样例，虚构）",
+"甲方（业主）：___ 乙方（商家）：___",
+"一、产品：主卧衣柜、次卧衣柜、橱柜一套。柜体板材为环保材料，符合国家标准；门板颜色以现场选样为准，品牌型号待定，五金含铰链、滑轨，品牌待定。",
+"二、计价：衣柜按投影面积计算，面积以实际测量为准；套餐含20平，超出部分另计。见光板、收口条、拉直器等配件另行收费，以实际发生为准，据实结算。",
+"三、增项：施工中如需增项，按实际增加项目另行结算，不设上限。",
+"四、付款：签约当日支付合同总价的60%作为预付款，材料进场支付35%，尾款5%于安装完成时支付，验收前付清。定金20000元，不退。",
+"五、工期：预计工期45天，如遇材料延迟工期顺延，乙方不承担责任，延期不赔。",
+"六、验收：安装完成后由甲方验收，验收合格后签字；完成即验收。",
+"七、质保：产品质保期按厂家规定执行，保修范围以厂家政策为准，乙方不负责厂家范围外的问题。售后问题乙方将及时处理、尽快上门。",
+"八、材料替代：如遇缺货，乙方可用同等档次材料替换，以实际供货为准。",
+"九、其他：垃圾清运、材料搬运、上楼费另行收费。设计变更按次收费，重新计价。",
+"十、销售人员口头承诺的赠送抽屉、灯带不作为依据，以合同为准。本合同最终解释权归乙方所有。"
+].join("\n");
+
+/* level: high=金额/责任没写死 mid=标准未写明 */
+var RULES = [
+{id:"extra",title:"另计 / 以实际发生为准",level:"high",
+ kw:["另计","以实际发生为准","实际发生","据实结算","另行收费","另行结算"],
+ why:"出现这类词的项目，金额现在没写死，结算时你最被动。",
+ ask:"哪些项目可能另收费？各自的计价单位、单价和确认流程是什么？",
+ fix:"把可能另收费的项目、单价、计量方式列成附件；未经你书面确认，不得施工或收费。"},
+{id:"interpret",title:"最终解释权归商家",level:"high",
+ kw:["最终解释权","解释权归","以公司解释为准","以乙方解释为准"],
+ why:"争议时由一方说了算，对你不利；这类表述本身也值得当面问清。",
+ ask:"发生理解分歧时，是否按双方签字确认的合同及附件处理？",
+ fix:"删去单方最终解释权，约定争议按合同约定及适用法律处理。"},
+{id:"oral",title:"口头承诺不写进合同",level:"high",
+ kw:["口头承诺","不作为依据","以合同为准","口头约定无效"],
+ why:"销售答应的赠品、优惠、配置，没写进合同就很难主张。",
+ ask:"已沟通的优惠、赠品、配置和服务，能否全部写入合同或签字附件？",
+ fix:"把承诺逐条写进合同/附件，并约定附件与合同同等效力。"},
+{id:"addon",title:"增项无上限 / 无确认流程",level:"high",
+ kw:["不设上限","按实际增加","增项另行","增项按实"],
+ ok:["增项[^。；]{0,40}(书面|签字确认|确认后)"],
+ why:"增项是装修超支的头号来源；没有事前报价确认，做了再算账。",
+ ask:"增项是否必须先列项目和金额、经我书面确认后才能做？",
+ fix:"增项事前书面报价+你签字确认，未确认部分不施工、不计费；可再设增项上限比例。"},
+{id:"schedule",title:"工期延期无赔付 / 顺延条件模糊",level:"high",
+ kw:["延期不赔","工期顺延","不承担责任","工期另行协商"], hard:["延期不赔","不承担责任"],
+ ok:["逾期[^。；]{0,24}违约金","每延误[^。；]{0,24}(违约金|赔偿)"],
+ why:"只写预计工期、不写逾期责任，拖多久都难追。",
+ ask:"开工和完工日期是哪天？哪些情形可顺延？逾期一天怎么算？",
+ fix:"写明起止日期、顺延条件与核验方式、逾期责任和计算方式（如按日计违约金）。"},
+{id:"warranty",title:"质保期限 / 范围不清",level:"mid",
+ kw:["按厂家规定","厂家政策为准","质保期","保修范围"], hard:["按厂家规定","厂家政策为准"],
+ ok:["质保[^。；]{0,20}\\d+\\s*年","保修[^。；]{0,20}\\d+\\s*年"],
+ why:"「按厂家规定」等于没写：几年、保什么、从哪天起算都不清楚。",
+ ask:"柜体、门板、五金、台面各质保几年？范围、起算日、除外情形是什么？",
+ fix:"按项目列明质保期限、范围、起算日、除外情形及维修责任，写进合同。"},
+{id:"brand",title:"品牌 / 型号未定",level:"high",
+ kw:["品牌待定","型号待定","型号另选","以现场选样为准","品牌另行确定"],
+ why:"品牌型号不定，交付时用什么全凭商家，价差可以很大。",
+ ask:"每项材料/设备的品牌、型号、规格、颜色能在签约前定下来吗？",
+ fix:"附件逐项列品牌、型号、规格、颜色、数量；变更须你书面同意。"},
+{id:"substitute",title:"可用同等档次材料替代",level:"high",
+ kw:["同等档次","同等品牌","可替换","以实际供货为准","同档次"],
+ why:"「同等」由谁判定没写，替代料可能更便宜、性能不同。",
+ ask:"替代如何判定同等？是否提供资料并取得我书面同意？",
+ fix:"未经书面同意不得替换；替换须列规格、性能、价格差及证明资料。"},
+{id:"deposit",title:"定金 / 订金性质与退款不清",level:"mid",
+ kw:["定金","订金"], ok:["(定金|订金)[^。；]{0,40}(抵扣|解除)"],
+ why:"定金与订金法律后果不同，混写或只写「不退」容易扯皮。",
+ ask:"这笔钱是定金、订金还是预付款？抵扣方式和解除合同时怎么处理？",
+ fix:"明确款项性质、抵扣方式、解除后的处理规则，金额与比例写清。"},
+{id:"change_fee",title:"设计变更收费规则未写明",level:"mid",
+ kw:["设计变更","修改费","按次收费","重新计价"],
+ why:"改几次免费、改一次多少钱、工期延多久，没写就容易被动。",
+ ask:"哪些变更收费？收费标准、确认方式、对工期的影响是什么？",
+ fix:"变更先书面列费用与工期影响，双方确认后实施；约定免费修改次数。"},
+{id:"area",title:"面积测量口径待确认",level:"mid",
+ kw:["投影面积","展开面积","按实测","以实际测量为准","计算面积"], ok:["复核","附图纸","图纸尺寸"],
+ why:"投影/展开口径总价差很多，测量包含哪些部位要写清。",
+ ask:"面积按什么口径测？包含/不包含哪些部位？如何复核？",
+ fix:"写明测量方法、计量单位、包含范围、复核方式及结算依据，附图纸尺寸。"},
+{id:"cleaning",title:"清运 / 搬运 / 上楼另收费",level:"mid",
+ kw:["垃圾清运","材料搬运","上楼费","搬运费"],
+ why:"这类小项单看不大，结算时叠起来也不少，且常在最后才提。",
+ ask:"清运和搬运包含哪些范围、次数、楼层条件？收费标准是什么？",
+ fix:"报价中列明范围、次数、计价方式和总价，额外收费事前确认。"},
+{id:"aftersale",title:"售后响应时限缺失",level:"mid",
+ kw:["及时处理","尽快上门","及时维修","尽快处理"],
+ why:"「及时」「尽快」没有时限，报修后等多久全凭自觉。",
+ ask:"报修后多久响应、多久上门、修不好怎么办？",
+ fix:"写明报修渠道及响应/上门/维修或更换的具体时限和逾期处理。"},
+{id:"penalty_asym",title:"违约责任可能不对等",level:"mid",
+ kw:["不予退还","逾期付款","甲方违约"], ok:["乙方逾期","商家逾期","逾期交付[^。；]{0,24}违约金"],
+ why:"只写业主逾期责任、不写商家逾期交付责任，是常见不对等。",
+ ask:"双方逾期付款、逾期交付的责任是否对等、标准是否明确？",
+ fix:"分别明确双方违约情形、责任方式、计算标准及补救期限。"}
+];
+
+/* 缺失型检查：合同里没写到，才提示（短文本不查，避免误报） */
+var MISSING = [
+{id:"acceptance",title:"验收标准缺失",level:"high",
+ present:["验收标准","验收规范","整改","复验","验收单","分阶段验收"],
+ why:"只写「验收合格」没有标准和整改流程，签字后发现问题难主张。",
+ ask:"各工序和竣工验收依据什么？检查哪些项目？不合格多久整改、如何复验？",
+ fix:"附可执行的分阶段验收标准、记录方式、整改期限及复验流程；验收签字前留尾款。"},
+{id:"eco",title:"环保等级未写明",level:"mid",
+ present:["ENF","E0","E1","环保等级","甲醛释放量","GB/T 39600","检测报告"],
+ why:"只写「环保材料/符合国家标准」没写等级，板材环保水平无法核验。",
+ ask:"板材及其他主要材料的环保等级和检测依据是什么？能提供检测报告吗？",
+ fix:"明确环保等级、适用标准及需提供的检测/合格证明文件，写进附件。"},
+{id:"thickness",title:"板材厚度 / 封边工艺未写明",level:"mid",
+ present:["18mm","18 mm","9mm","25mm","厚度","封边","PUR","EVA","激光封边"],
+ why:"柜体/门板厚度与封边工艺影响强度和环保，没写就无法验收。",
+ ask:"柜体、门板、背板各多厚？封边是什么材料和工艺？",
+ fix:"按部位列板材类型与厚度、封边材料/工艺及允许偏差。"},
+{id:"hardware",title:"五金品牌未写明",level:"mid",
+ present:["百隆","海蒂诗","DTC","东泰","悍高","乐卡","固特","品牌五金"],
+ why:"铰链滑轨天天用，品牌不同寿命差很多；只写「五金」等于没定。",
+ ask:"铰链、滑轨、拉手的品牌、型号、数量和质保分别是什么？",
+ fix:"逐项注明五金品牌、型号、数量、安装位置及质保期限。"},
+{id:"schedule_date",title:"工期起止日期 / 逾期责任未写明",level:"mid",
+ present:["违约金","逾期","每延误","按日","赔偿"],
+ why:"没写逾期责任，工期约定容易变成「预计」。",
+ ask:"完工日期是哪天？逾期一天的责任怎么算？",
+ fix:"写明开工/完工日期与逾期责任计算方式，双方对等。"}
+];
+
+function snippet(text, kw){
+  var i = text.indexOf(kw);
+  if(i < 0) return "";
+  var s = Math.max(0, i - 28), e = Math.min(text.length, i + kw.length + 28);
+  return (s > 0 ? "…" : "") + text.slice(s, e).replace(/\s+/g, " ") + (e < text.length ? "…" : "");
+}
+
+/* 付款比例：签约/预付/首期 >=50%，或尾款 <=5%，或验收前付清 */
+function paymentFlags(text){
+  var out = [];
+  var m, re = /(签约|预付|首期|首付|定金后|合同签订)[^。；\n]{0,30}?(\d{1,3})\s*%/g;
+  while((m = re.exec(text)) !== null){
+    if(parseInt(m[2], 10) >= 50){
+      out.push({id:"pay_high",title:"签约/预付比例过高（"+m[2]+"%）",level:"high",
+        hits:[m[0]], snips:[snippet(text, m[0])],
+        why:"还没开工就付掉一大半，后续议价和维权筹码变小。",
+        ask:"每笔款对应什么可核验的施工/交付节点？能否降低首付、按节点付？",
+        fix:"付款与材料进场、安装、验收整改等节点挂钩并列明比例，验收前不付接近全款。"});
+      break;
+    }
+  }
+  var tail = text.match(/尾款[^。；\n]{0,20}?(\d{1,3})\s*%/);
+  var tailLow = tail && parseInt(tail[1], 10) <= 5;
+  if(tailLow || /验收前付清|安装完成时付清|完工.*付清/.test(text)){
+    out.push({id:"pay_tail",title:"尾款过低 / 验收前付清",level:"high",
+      hits:[tail ? tail[0] : "验收前付清"], snips:[snippet(text, tail ? tail[0] : "验收前付清")],
+      why:"验收整改前钱已付完，发现问题时推动整改的筹码不足。",
+      ask:"竣工验收和整改完成前，未付的款项比例是多少？",
+      fix:"留一笔尾款到验收合格、整改完成、资料交付后再付，节点写进合同。"});
+  }
+  return out;
+}
+
+function scanContract(text){
+  text = String(text || "");
+  var flags = [];
+  RULES.forEach(function(r){
+    var hits = r.kw.filter(function(k){ return text.indexOf(k) >= 0; });
+    var hardHit = (r.hard||[]).some(function(k){ return text.indexOf(k) >= 0; });
+    var okHit = (r.ok||[]).some(function(p){ return new RegExp(p).test(text); });
+    if(hits.length && !(okHit && !hardHit)){
+      flags.push({id:r.id,title:r.title,level:r.level,hits:hits,
+        snips:hits.slice(0,3).map(function(k){ return snippet(text,k); }),
+        why:r.why,ask:r.ask,fix:r.fix});
+    }
+  });
+  flags = flags.concat(paymentFlags(text));
+  /* 缺失型：文本够长才查，避免拿一句话误报一堆 */
+  if(text.replace(/\s/g,"").length >= 200){
+    MISSING.forEach(function(r){
+      var found = r.present.some(function(k){ return text.indexOf(k) >= 0; });
+      if(!found){
+        flags.push({id:r.id,title:r.title+"（未检出相关表述）",level:r.level,
+          hits:["未写明"],snips:[],why:r.why,ask:r.ask,fix:r.fix});
+      }
+    });
+  }
+  /* 去重（同 id 只留一条），高风险在前 */
+  /* 工期已命中具体条款时，不再重复报缺失型工期项 */
+  if(flags.some(function(f){return f.id==="schedule";}))
+    flags = flags.filter(function(f){return f.id!=="schedule_date";});
+  var seen = {}, uniq = [];
+  flags.forEach(function(f){ if(!seen[f.id]){ seen[f.id]=1; uniq.push(f); } });
+  uniq.sort(function(a,b){ return (a.level==="high"?0:1)-(b.level==="high"?0:1); });
+  return {flags:uniq, high:uniq.filter(function(f){return f.level==="high";}).length,
+          mid:uniq.filter(function(f){return f.level!=="high";}).length,
+          chars:text.length};
+}
+
+function reportText(res){
+  var lines = ["装修合同红旗扫描报告",
+    "共检出 " + res.flags.length + " 类待确认项（重点 " + res.high + " 类 / 一般 " + res.mid + " 类），合同文本 " + res.chars + " 字。",
+    "说明：以下只表示未写明/待确认，不判定商家欺诈，不替代律师或合同审核。", ""];
+  res.flags.forEach(function(f, i){
+    lines.push((i+1) + ". [" + (f.level==="high"?"重点":"一般") + "] " + f.title);
+    if(f.snips.length) lines.push("   原文片段：" + f.snips.join(" ｜ "));
+    lines.push("   为什么要问：" + f.why);
+    lines.push("   追问句：" + f.ask);
+    lines.push("   建议改法：" + f.fix);
+    lines.push("");
+  });
+  if(!res.flags.length) lines.push("未检出本工具覆盖的模糊表述。仍建议逐条核对品牌型号、付款节点、工期与质保是否写进附件。");
+  lines.push("报价对比见：https://muyecrypto.github.io/quote-check/");
+  return lines.join("\n");
+}
+if(typeof module !== "undefined" && module.exports){
+  module.exports = {scanContract:scanContract, reportText:reportText, SAMPLE:SAMPLE, RULES:RULES, MISSING:MISSING};
+}
+
+/* ===== 页面层 ===== */
+var lastReport = "";
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+function fillSample(){ document.getElementById("inp").value = SAMPLE; run(); }
+function clearAll(){ document.getElementById("inp").value=""; lastReport="";
+  document.getElementById("out").textContent="已清空。粘贴合同文字后点「开始扫描」。"; }
+function run(){
+  var text = document.getElementById("inp").value;
+  var out = document.getElementById("out"); out.textContent = "";
+  if(text.replace(/\s/g,"").length < 30){
+    out.textContent = "文本太短，扫不出什么。把合同正文粘进来（至少几段），或先点「填入样例合同」看效果。";
+    lastReport = ""; return;
+  }
+  var res = scanContract(text);
+  lastReport = reportText(res);
+  out.appendChild(el("div","score","检出 " + res.flags.length + " 类待确认项（重点 " + res.high + " 类 · 一般 " + res.mid + " 类）"));
+  out.appendChild(el("p","small","只表示未写明 / 待确认，不判定商家欺诈，不替代律师或合同审核。把下面追问句逐条发给商家，要书面回复并写进合同或附件。"));
+  if(!res.flags.length){
+    out.appendChild(el("p",null,"未检出本工具覆盖的模糊表述。仍建议逐条核对品牌型号、付款节点、工期、质保是否写进附件，并保留图纸与报价单。"));
+  }
+  res.flags.forEach(function(f, i){
+    var box = el("div","flag"+(f.level==="high"?"":" mid"));
+    var h = el("h3",null,(i+1)+". "+f.title);
+    h.appendChild(el("span","tag"+(f.level==="high"?"":" mid"), f.level==="high"?"重点确认":"一般确认"));
+    box.appendChild(h);
+    f.snips.forEach(function(s){ box.appendChild(el("div","snip","原文："+s)); });
+    box.appendChild(el("p",null,"为什么要问："+f.why));
+    box.appendChild(el("p",null,"追问句："+f.ask));
+    box.appendChild(el("p",null,"建议改法："+f.fix));
+    out.appendChild(box);
+  });
+}
+function downloadReport(){
+  if(!lastReport){ run(); if(!lastReport) return; }
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lastReport],{type:"text/plain;charset=utf-8"}));
+  a.download="合同红旗扫描报告.txt"; a.click(); URL.revokeObjectURL(a.href);
+}
+function copyReport(){
+  if(!lastReport){ run(); if(!lastReport) return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(lastReport).then(function(){ alert("报告已复制，可粘贴发给商家逐条确认。"); });
+}
+</script>
+</body></html>
